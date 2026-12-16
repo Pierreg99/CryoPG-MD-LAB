@@ -1,1 +1,6 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>MD Lab Studio</title><style>body{font:1rem system-ui;max-width:70rem;margin:auto;padding:1rem}textarea{width:100%;min-height:12rem}section{border:1px solid #888;padding:1rem;overflow-wrap:anywhere}</style><h1>MD Lab Studio</h1><label for="source">Markdown (headings and paragraphs only)</label><textarea id="source"># Hello MD Lab</textarea><h2>Preview</h2><section id="preview"></section><script src="studio.js"></script></html>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>MD OMEGA Studio</title><link rel="stylesheet" href="/studio.css"></head>
+<body><header><h1>MD OMEGA Studio</h1><p>Local Markdown engineering workspace</p></header>
+<main><div class="toolbar"><label for="mode">Mode</label><select id="mode"><option value="gfm">GFM subset</option><option value="commonmark">Safe CommonMark</option></select><button id="template" type="button">README template</button><button id="export" type="button">Export .md</button></div>
+<div class="workspace"><section><label for="source">Markdown source</label><textarea id="source" spellcheck="false"># Welcome to MD OMEGA</textarea></section><section><h2>Preview</h2><iframe id="preview" title="Isolated Markdown preview" sandbox=""></iframe></section></div>
+<p id="status" role="status">Ready</p><h2>Validator</h2><ul id="diagnostics"></ul></main><script src="/studio.js"></script></body></html>

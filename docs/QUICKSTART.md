@@ -1,15 +1,11 @@
 # Quick start / Schnellstart
 
-Requires Python 3.10+ and Node.js for the syntax check. No dependency installation.
+## English
 
-```sh
-python -m unittest discover -s tests
-python -m packages.cli README.md
-python -m http.server 8000 --bind 127.0.0.1
-```
+Install with `python -m pip install -r requirements.txt`; start `python -m packages.server`; open http://127.0.0.1:8000/. The README template replaces current text only after confirmation. Export saves Markdown, not HTML. Preview does not load external images or follow links. Run `python -m packages.cli README.md --mode gfm` for HTML and `python -m packages.cli README.md --lint` for advisory heading warnings (exit 1 for warnings, 2 for input errors). Legacy mode remains default. Run `python -m unittest discover -s tests`.
 
-Open http://127.0.0.1:8000/apps/studio/. The CLI renders headings and paragraphs only, escaping raw HTML; other syntax is literal. Files must be UTF-8, max 1 MB; invalid input returns exit code 2. Browser and Python parity is not verified. Do not expose the development server to the network.
+## Deutsch
 
-Öffne http://127.0.0.1:8000/apps/studio/. Die CLI rendert nur Überschriften und Absätze, maskiert rohes HTML; andere Syntax bleibt Text. UTF-8, höchstens 1 MB, ungültige Eingaben liefern Exitcode 2. Browser-/Python-Parität ist nicht verifiziert. Entwicklungsserver nicht im Netzwerk freigeben.
+Installation: `python -m pip install -r requirements.txt`. Start: `python -m packages.server`. Öffne http://127.0.0.1:8000/. Die README-Vorlage ersetzt den Text nur nach Bestätigung. Export speichert Markdown, nicht HTML. Die Vorschau lädt keine externen Bilder und folgt keinen Links. HTML: `python -m packages.cli README.md --mode gfm`; Überschriftenprüfung: `python -m packages.cli README.md --lint` (Exit 1 bei Warnungen, 2 bei Eingabefehlern). Legacy bleibt Standard. Tests: `python -m unittest discover -s tests`.
 
-[Home](../README.md) · [Roadmap](ROADMAP.md) · [Evidence](PROGRESS.md)
+Browser E2E: install Playwright 1.57.0 and Chromium, then `python tests/browser_e2e.py`. Not a public web server.

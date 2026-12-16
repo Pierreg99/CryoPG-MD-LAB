@@ -1,12 +1,22 @@
 name: CI
-on: [push, pull_request]
+on:
+  push:
+    branches: [main]
+  pull_request:
 permissions:
   contents: read
+concurrency:
+  group: md-omega-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   test:
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
+    runs-on: ubuntu-24.04 # Playwright 1.57 Chromium host compatibility
+    timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
+      - run: python3 -m pip install -r requirements.txt
       - run: python3 -m unittest discover -s tests
       - run: node --check apps/studio/studio.js
+      - run: python3 -m pip install playwright==1.57.0
+      - run: python3 -m playwright install --with-deps chromium
+      - run: python3 tests/browser_e2e.py
